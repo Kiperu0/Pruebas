@@ -1,0 +1,803 @@
+/* ============ VARIABLES ============ */
+:root {
+    --azul: #0258fd;
+    --azul-oscuro: #0d2a8f;
+    --cielo: #8cc4ff;
+    --amarillo: #FFDC2E;
+    --naranja: #ff9a1c;
+    --gris: #d9d9d9;
+    --gris-oscuro: #9a9a9a;
+    --tinta: #0c1a4b;
+    --blanco: #fff;
+    --fuente: "Bricolage Grotesque",
+    sans-serif;
+}
+
+
+
+/* ============ BASE ============ */
+body {
+    font-family: var(--fuente);
+    color: var(--tinta);
+    overflow-x: clip; 
+}
+
+#contenedor {
+    position: relative;
+    width: 90%;
+    margin: 0 auto;
+}
+
+section {margin-bottom: 2rem;}
+
+h1, h2, h3 {font-family: "bricolage-grotesque", sans-serif;
+    font-weight: 700;
+    font-style: normal; margin: 0;}
+
+h1 {
+    font-size: clamp(3.4rem, 18vw, 6rem);
+    font-weight: 800;
+    line-height: 1;
+    padding: 0 0 2.5rem 0.5rem;
+    transform: scaleY(1.15);
+    transform-origin: left bottom;
+}
+
+h2 {
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--azul);
+    margin-top: 108px;
+}
+
+h3 {font-size: 1rem; font-weight: 800; text-transform: uppercase;}
+
+p {font-size: 0.85rem; line-height: 1.3rem; font-family: var(--fuente);}
+
+a {text-decoration: none; color: inherit;}
+
+a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--naranja);
+    outline-offset: 3px;
+}
+
+button {
+    font-family: var(--fuente);
+    font-weight: 600;
+    background: var(--naranja);
+    color: var(--blanco);
+    border: none;
+    padding: 0.5rem 0.9rem;
+    border-radius: 0.8rem;
+    cursor: pointer;
+}
+
+.icono {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: var(--azul);
+}
+
+.termometro {
+    position: absolute;
+    top: 22%;
+    right: -32%;
+    width: 20rem;
+    aspect-ratio: 1 / 3;
+    z-index: 1;
+    opacity: 0.8;
+    background: url("imagenes/termometroasomado.svg") center / contain no-repeat;
+}
+
+/* ============ HEADER (MOBILE FIRST) ============ */
+header {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 5;
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 0;
+    color: var(--blanco);
+}
+
+header button {
+    background: none;
+    padding: 0.5rem; 
+    line-height: 0;
+}
+
+header svg {
+    width: 50px;
+    height: 50px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+#iconos {display: flex; gap: 0.5rem;}
+
+/* ============ HERO ============ */
+#hero {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    min-height: 70rem;
+    display: flex;
+    align-items: flex-end;
+    padding: 1rem 12%;
+    box-sizing: border-box;
+    color: var(--blanco);
+    margin-bottom: 0;
+    overflow: hidden;
+    background: url("imagenes/pruebafotofreskit5.png");
+    background-size: cover;
+    background-position: 22% 50%;
+}
+
+#hero h1 {position: relative; z-index: 2;}
+
+#hero del {
+    position: relative;
+    display: inline-block;
+    color: transparent;
+    text-decoration: none;
+}
+
+
+#hero del .fresko {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 112%;
+    height: auto;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.sol-cara {
+    position: absolute;
+    top: 9rem;
+    right: -10%;
+    width: 25rem;
+    aspect-ratio: 1 / 1;          
+    background: url("imagenes/solecitoinicio.png") center / contain no-repeat;
+}
+
+.sol-mini circle {fill: var(--amarillo);}
+
+.rasgo {
+    fill: none;
+    stroke: var(--tinta);
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+
+
+
+/* ============ FRANJA / MARQUESINA ============ */
+.franja {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    background: var(--amarillo);
+    height: 4.5rem;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.marquesina {
+    display: flex;
+    width: max-content;
+    margin: 0;
+    white-space: nowrap;
+    color: var(--naranja);
+    font-weight: 600;
+    font-size: 1.3rem;
+    animation: pasar 30s linear infinite;
+}
+
+@keyframes pasar {
+    from {transform: translateX(0);}
+    to {transform: translateX(-50%);}
+}
+
+/* ============ ÉCHALE UN OJO ============ */
+#ojo {margin-top: 108px;}
+
+#ojo h2 {margin-bottom: 1.2rem; text-align: center;}
+
+#tarjetas {
+    --espacio: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espacio);
+}
+
+.tarjeta {
+    position: relative;
+    color: var(--blanco);
+    border-radius: 2rem;
+    height: 26rem;
+    box-sizing: border-box;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    align-items: flex-start;
+    font-family: "bricolage-grotesque", sans-serif;
+    line-height: 1.1;
+    font-weight: 600;
+    font-size: 2rem;
+    text-transform: uppercase;
+    overflow: hidden;
+    
+
+    /* background: url("foto.jpg") center / cover; */
+}
+
+.tarjeta strong {
+    font-size: 1rem;
+    line-height: 1.15;
+    font-weight: 800;
+}
+
+.tarjeta:nth-child(1) {
+    margin-top: 3rem;
+    width: calc(60% - var(--espacio) / 2);
+    background: linear-gradient(180deg, #5ea8ff 0%, #1f5cf5 55%, #0d3fc4 100%);
+}
+.tarjeta:nth-child(2) {
+    margin-top: 3rem;
+    width: calc(40% - var(--espacio) / 2);
+    background: repeating-linear-gradient(115deg, #1f5cf5 0 14px, #4d86ff 14px 22px);
+}
+.tarjeta:nth-child(3) {
+    margin-bottom: 3rem;
+    width: calc(40% - var(--espacio) / 2);
+    background: repeating-linear-gradient(115deg, #1f5cf5 0 14px, #4d86ff 14px 22px);
+}
+.tarjeta:nth-child(4) {
+    margin-bottom: 3rem;
+    width: calc(60% - var(--espacio) / 2);
+    background: linear-gradient(180deg, #5ea8ff 0%, #1f5cf5 55%, #0d3fc4 100%);
+}
+
+/* ============ FORO ============ */
+#foro {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-top: 4rem;
+    margin-bottom: 0;
+    box-sizing: border-box;
+    padding: 3rem 1.5rem 13rem;
+    min-height: 60rem;
+    background: var(--azul);
+    color: var(--blanco);
+    overflow: hidden;
+    margin-bottom: 108px;
+}
+
+#foro h2 {
+    color: var(--blanco);
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    max-width: 10ch;
+    text-align: center;
+    margin-inline: auto;
+    margin-top: 0;
+}
+
+#foro p {
+    max-width: 26rem; font-size: 1.5rem; text-align: center;
+    margin-inline: auto;
+    line-height: 1.1;
+}
+
+
+
+
+
+/* ============ EL TIEMPO ============ */
+#tiempo {margin-top: 3rem;}
+
+#ubicacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+#ubicacion p {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.15rem;
+    font-weight: 500;
+    color: #1b1b1b;
+    margin-left: 1rem;
+}
+
+/*BOTON NARANJA*/
+#ubicacion button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    background: var(--blanco);
+    color: var(--naranja);
+    border: 3px solid var(--naranja);
+    border-radius: 2rem;
+    padding: 0.5rem 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#ubicacion button::after {
+    content: "";
+    width: 0.6rem;
+    height: 0.6rem;
+    border-right: 3px solid currentColor;
+    border-bottom: 3px solid currentColor;
+    transform: rotate(45deg) translate(-2px, -2px);
+}
+
+/*TARJETA GENERAL TIEMPO*/
+#temperatura {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    min-height: 16rem;
+    margin: 0 0.6rem 3rem 0;
+    padding: 1.5rem 1rem 1.5rem 1.3rem;
+    background: var(--blanco);
+    border: 3px solid var(--azul);
+    box-shadow: 0.55rem 0.75rem 0 var(--azul);
+
+}
+
+#grados {
+    margin: 0;
+    font-size: clamp(8rem, 42vw, 13rem);
+    font-weight: 300;
+    line-height: 0.9;
+    color: #1b1b1b;
+    font-family: "bricolage-grotesque", sans-serif;
+    font-weight: 100;
+    -webkit-text-stroke: 1px #ffffff;
+}
+
+#minmax {
+    margin: 1.5rem 0 0 1.5rem;
+    font-size: 2rem;
+    font-weight: 400;
+    color: #1b1b1b;
+    word-spacing: 50px;
+}
+
+/*RECORDAR ENLAZAR IMAGENES*/
+.sol-mini {
+    flex-shrink: 0;
+    width: 26%;
+    aspect-ratio: 1.3 / 1;
+    margin-top: 0.8rem;
+    background: url("imagenes/solecitoinicio.png") center / contain no-repeat;
+    position: relative;
+    top: 100px;
+    right: 30px;
+}
+
+#grafica {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    align-items: end;
+    padding: 0 0.6rem;
+    margin: 0;
+}
+
+#grafica::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    bottom: calc(2.6rem - 5px);
+    height: 5px;
+    background: var(--azul);
+}
+
+#grafica div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+#grafica span {
+    margin: 0 0 0.4rem 0.5rem;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--azul);
+}
+
+#grafica i {
+    width: 2rem;
+    height: var(--alto);
+    background: var(--azul);
+}
+
+#grafica time {
+    box-sizing: border-box;
+    height: 2.6rem;
+    padding-top: 1.4rem;
+    font-size: 1.5rem;
+    color: var(--azul);
+}
+
+#tiempo hr {
+    border: 0;
+    border-top: 3px solid var(--naranja);
+    margin: 1.8rem 0.6rem 1.8rem;
+}
+
+#sol {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+#sol div {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--azul);
+}
+
+#sol .icono {
+    width: 4rem;
+    height: 2.6rem;
+    border-radius: 0;
+    background: center / contain no-repeat;
+}
+
+/*RECORDAR ELEGIR DIBUJOS*/
+#sol .puesta {background-image: url("solecitoinicio.png");}
+#sol .salida {background-image: url("solecitoinicio.png");}
+
+
+
+
+
+
+
+/* ============ ACTIVIDADES ============ */
+#actividades {
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+    padding: 2rem 0 5rem;
+    margin-top: 108px;
+    margin-bottom: 108px;
+}
+
+#actividades article {
+    display: grid;
+    width: 74%;
+    background: var(--blanco);
+    border: 1px solid #dcdcdc;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+#actividades article:nth-child(1) {
+    align-self: flex-start;
+    transform: rotate(-8deg);
+    z-index: 2;
+    margin-left: 2rem;
+}
+
+#actividades article:nth-child(2) {
+    align-self: flex-end;
+    transform: rotate(5deg);
+    margin-top: -3.2rem;
+    z-index: 1; 
+}
+
+#actividades article:nth-child(3) {
+    align-self: flex-start;
+    margin-left: 6%;
+    transform: rotate(-3deg);
+    margin-top: 2rem;
+    z-index: 2;
+}
+
+.foto {
+    grid-row: 1;
+    grid-column: 1;
+    background: var(--gris);
+    aspect-ratio: 1 / 0.95;
+    /* Sustituye por tu foto: background: url("actividad.jpg") center / cover; */
+}
+
+#actividades h3 {
+    grid-row: 1;
+    grid-column: 1;
+    align-self: end;
+    z-index: 1;
+    font-family: "Bricolage Grotesque", "bricolage-grotesque", sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.02;
+    text-transform: uppercase;
+    color: var(--blanco);
+    margin: 0;
+    padding: 1.3rem;
+}
+
+#actividades p {
+    grid-row: 2;
+    grid-column: 1;
+    margin: 0;
+    padding: 1.5rem 2rem 2rem;
+    font-size: 1.5rem;
+    line-height: 1.25;
+    font-weight: 500;
+    color: #1b1b1b;
+    background: var(--blanco);
+}
+
+
+
+
+
+
+/* ============ MITOS ============ */
+#mitos {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.8rem;
+    padding-top: 2rem;
+    margin-bottom: 200px;
+}
+
+#mitos h2 {
+    color: var(--tinta);
+    text-align: right;
+    width: 55%;
+    margin-bottom: 3rem;
+}
+
+.boceto {
+    position: absolute;
+    top: 0;
+    left: -12%;
+    width: 52%;
+}
+
+#mitos {
+    position: relative;
+}
+
+.ilustracion-mito {
+    position: absolute;
+    top: 0rem;
+    right: 56%;
+    width: 18rem;
+    height: 28rem;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.mito {
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    background: var(--azul);
+    border-radius: 1rem;
+    padding: 2.5rem;
+    width: 50%;
+    box-sizing: border-box;
+
+}
+
+.mito p {
+    margin: 0; 
+    font-weight: 400; 
+    font-size: 1.5rem; 
+    line-height: 2rem;
+    color: var(--blanco)
+}
+
+
+
+
+
+
+/* ============ ABOUT ============ */
+#about {
+    margin-top: 4rem;
+    margin-bottom: 0;
+    background: var(--amarillo);
+    padding: 2rem 1.5rem 8rem 1.5rem;
+    box-sizing: border-box;
+    text-align: center;
+    border-radius: 50% 50% 0 0 / 8rem 8rem 0 0;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+}
+
+#about h2 {color: var(--tinta); margin-bottom: 1rem;}
+
+#about p {
+    max-width: 30rem;
+    justify-self: center;
+    margin-top: 2.5rem;
+    margin-bottom: 3.5rem;
+    font-size: 1.2rem;
+    line-height: 1.3;
+}
+
+#valores {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+}
+
+#valores li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 1.2rem;
+}
+
+#valores .icono {
+    width: 4rem;
+    height:4rem;
+    background: var(--naranja); 
+    margin-bottom: 0.5rem;
+    
+}
+
+
+
+
+
+/* ============ FOOTER ============ */
+footer {
+    --f-titulo: clamp(0.8rem, 3.4vw, 2.2rem);
+    --f-texto: clamp(0.7rem, 3.2vw, 2rem);
+    --f-icono: clamp(1.8rem, 5vw, 3.2rem);
+
+    background: var(--azul);
+    color: var(--blanco);
+    box-sizing: border-box;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding: clamp(3rem, 7.4vw, 5rem) 6vw clamp(3rem, 13vw, 9rem);
+    text-align: center;
+}
+
+footer p {margin: 0;}
+
+
+.footer-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: clamp(2.5rem, 10vw, 7rem);
+}
+
+footer .logo {
+    display: block;
+    height: clamp(2.5rem, 6.8vw, 4.6rem);
+    width: auto;
+    margin: 0;
+}
+
+.copyright {font-size: 1.1rem; line-height: 1.3;}
+
+#enlaces {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
+    column-gap: 2vw;
+}
+
+#enlaces nav {
+    display: flex;
+    flex-direction: column;
+}
+
+#enlaces h3,
+#enlaces a {
+    white-space: nowrap;
+}
+
+#enlaces h3 {
+    font-size: var(--f-titulo);
+    font-weight: 600;
+    line-height: 1.2;
+    text-transform: none;
+    color: var(--blanco);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    margin-bottom: 1.5em;
+}
+
+#enlaces ul {list-style: none; margin: 0; padding: 0;}
+
+#enlaces li {
+    font-size: var(--f-texto);
+    line-height: 2.1;
+    margin: 0;
+}
+
+#enlaces a {display: block;}
+
+#enlaces a:hover {text-decoration: underline;}
+
+
+#enlaces .redes {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#enlaces .redes img {
+    display: block;
+    height: var(--f-icono);
+    width: auto;
+}
+
+/* ============ ESCRITORIO ============ */
+@media (min-width: 850px) {
+    #contenedor {
+        width: 80%;
+        max-width: 1280px;
+    }
+
+    #hero {min-height: 44rem;}
+    .sol-cara {top: 8rem; width: 12rem; right: 20%;}
+
+    #tarjetas {flex-wrap: nowrap;}
+    .tarjeta:nth-child(n) {width: auto; flex: 1;}
+    .tarjeta:nth-child(1) {flex: 1.6;}
+    .tarjeta:nth-child(4) {flex: 1.6;}
+
+    #foro {padding-left: 10%; min-height: 34rem;}
+    #foro h2 {font-size: 4rem; max-width: 12ch;}
+
+    #tiempo {max-width: 40rem; margin-inline: auto;}
+
+    #actividades {flex-direction: row; align-items: flex-start;}
+    #actividades article:nth-child(n) {flex: 1; width: auto; margin-top: 0;}
+
+    #mitos h2 {font-size: 2.6rem;}
+    .boceto {left: 5%; width: 26%;}
+    .mito {width: 40%;}
+
+    #enlaces {max-width: 50rem;}
+}
+
+/* ============ ACCESIBILIDAD ============ */
+@media (prefers-reduced-motion: reduce) {
+    .marquesina {animation: none;}
+}

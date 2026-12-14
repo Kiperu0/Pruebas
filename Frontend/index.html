@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freskit</title>
+   
+    <link rel="stylesheet" href="modern-normalize.css">
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="https://use.typekit.net/onc8qvd.css">
+</head>
+
+<body>
+    <div id="contenedor">
+
+        <header>
+            <button aria-label="Abrir menú">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+            <div id="iconos">
+                <button aria-label="Buscar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+                </button>
+                <button aria-label="Mi cuenta">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4"/><path d="M4.5 20c1-4 4-5.5 7.500-5.500s6.500 1.500 7.500 5.500"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <main>
+
+            <section id="hero">
+    <div class="sol-cara" aria-hidden="true"></div>
+    <div class="termometro" aria-hidden="true"></div>
+    <h1>VIVE<br>MÁS<br><del><img class="fresko" src="fresko_segundo.png" alt="">FRESKO</del><br>FRESKIT*</h1>
+</section>
+
+            <div class="franja">
+                <p class="marquesina">
+                    <span>
+                        @freskit &nbsp;&nbsp;*&nbsp;&nbsp; @freskit &nbsp;&nbsp;*&nbsp;&nbsp; @freskit &nbsp;&nbsp;*&nbsp;&nbsp; @freskit &nbsp;&nbsp;*&nbsp;&nbsp; @freskit &nbsp;&nbsp;*&nbsp;&nbsp; @freskit &nbsp;&nbsp;*&nbsp;&nbsp;</span>
+                    <span aria-hidden="true">@freskit * @freskit * @freskit * @freskit * @freskit * @freskit *&nbsp;</span>
+                </p>
+            </div>
+
+
+            <section id="ojo">
+
+                <h2>¡Échale un ojo...!</h2>
+                <div id="tarjetas">
+                    <a href="#" class="tarjeta">
+                        Entérate<br>de lo<br>último
+                    </a>
+                    <a href="#" class="tarjeta">
+                        Sombra<br>cerca<br>de ti
+                    </a>
+                    <a href="#" class="tarjeta">
+                        Lo que<br>dicen<br>por ahí
+                    </a>
+                    <a href="#" class="tarjeta">
+                        Ayuda al solecito
+                    </a>
+                </div>
+            </section>
+
+
+            <section id="foro">
+                <h2>¡Descubre nuestro foro!</h2>
+                <p>Únete a la comunidad Freskit y habla con otros usuarios en el Freski-foro</p>
+                
+            </section>
+
+
+            <section id="tiempo" data-latitude="39.635" data-longitude="2.627">
+                <div id="ubicacion">
+                    <p>Es Secar de la Real, Palma<br>Código Postal</p>
+                    <button>Municipio</button>
+                </div>
+
+                <div id="temperatura">
+                    <div>
+                        <p id="grados" aria-live="polite">--°</p>
+                        <p id="minmax">↑--° ↓--°</p>
+                    </div>
+                    <div class="sol-mini" role="img" aria-label="Solecito pidiendo el 112"></div>
+                </div>
+
+                <div id="grafica" aria-label="Previsión de temperatura para las próximas horas">
+                    <div style="--alto: 1rem"><span>--°</span><i></i><time>--h</time></div>
+                    <div style="--alto: 1rem"><span>--°</span><i></i><time>--h</time></div>
+                    <div style="--alto: 1rem"><span>--°</span><i></i><time>--h</time></div>
+                    <div style="--alto: 1rem"><span>--°</span><i></i><time>--h</time></div>
+                    <div style="--alto: 1rem"><span>--°</span><i></i><time>--h</time></div>
+                    <div style="--alto: 1rem"><span>--°</span><i></i><time>--h</time></div>
+                </div>
+
+                <hr>
+
+                <div id="sol">
+                    <div><span class="icono puesta" aria-hidden="true"></span><time id="puesta">--:--</time></div>
+                    <div><span class="icono salida" aria-hidden="true"></span><time id="salida">--:--</time></div>
+                </div>
+                <p id="weather-status" role="status" aria-live="polite">
+                    <span id="weather-updated">Consultando el tiempo...</span> ·
+                    Datos de <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+                </p>
+            </section>
+
+
+            <section id="actividades">
+                <article>
+                    <div class="foto"></div>
+                    <h3>visitar un museo</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                </article>
+                <article>
+                    <div class="foto"></div>
+                    <h3>prepara<br>un polo casero</h3>
+                    <p>Cras ac est ac lacus vestibulum bibendum et at turpis.</p>
+                </article>
+                <article>
+                    <div class="foto"></div>
+                    <h3>ruta en kayak</h3>
+                    <p>Aenean mollis diam et sapien luctus.</p>
+                </article>
+            </section>
+
+
+            <section id="mitos">
+                  <img src="solecitoinicio.png" alt="" class="ilustracion-mito">
+                    
+                <h2>3 MITOS<br>1 VERDAD</h2>
+                <div class="mito">
+                    <p>Primer mito, dice no se que no</p>
+                </div>
+                <div class="mito">
+                
+                    <p>Primer mito, dice no se que no</p>
+                </div>
+                <div class="mito">
+                    
+                    <p>Primer mito, dice no se que no</p>
+                </div>
+                <div class="mito">
+                    
+                    <p>Primer mito, dice no se que no</p>
+                </div>
+            </section>
+
+
+            <section id="about">
+                <h2>About Freskit</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ac est ac lacus vestibulum bibendum et at turpis. Aenean mollis diam et sapien luctus, ut vestibulum. </p>
+                <ul id="valores">
+                    <li><span class="icono"></span>valor 1</li>
+                    <li><span class="icono"></span>valor 2</li>
+                    <li><span class="icono"></span>valor 3</li>
+                    <li><span class="icono"></span>valor 4</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer>
+    <div class="footer-cabecera">
+        <img class="logo" src="logotipofreskit.svg" alt="Freskit">
+        <p class="copyright">©2026 Freskit</p>
+    </div>
+
+    <div id="enlaces">
+        <nav aria-label="Contacto">
+            <h3>Contacto</h3>
+            <ul class="redes">
+                <li><a href="#"><img src="logox.svg" alt="X"></a></li>
+                <li><a href="#"><img src="logoinstagram.svg" alt="Instagram"></a></li>
+                <li><a href="#"><img src="logowhatsapp.svg" alt="WhatsApp"></a></li>
+            </ul>
+        </nav>
+        <nav aria-label="Menú">
+            <h3>Menú</h3>
+            <ul>
+                <li><a href="#">Refrescarse</a></li>
+                <li><a href="#">Enterarse</a></li>
+                <li><a href="#">Comunicarse</a></li>
+                <li><a href="#">Ayudarse</a></li>
+            </ul>
+        </nav>
+        <nav aria-label="Condiciones legales">
+            <h3>Condiciones legales</h3>
+            <ul>
+                <li><a href="#">Términos y Condiciones</a></li>
+                <li><a href="#">Condiciones Generales</a></li>
+                <li><a href="#">Configuración de cookies</a></li>
+                <li><a href="#">Aviso Legal</a></li>
+            </ul>
+        </nav>
+    </div>
+</footer>
+    </div>
+    <script src="app.js" defer></script>
+</body>
+</html>
