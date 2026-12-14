@@ -135,7 +135,7 @@ header svg {
     color: var(--blanco);
     margin-bottom: 0;
     overflow: hidden;
-    background: url("imagenes/pruebafotofreskit5.png");
+    background: url("pruebafotofreskit5.png");
     background-size: cover;
     background-position: 22% 50%;
 }
